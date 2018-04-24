@@ -14,8 +14,3 @@ This allows any ***user*** to access configurable elements and modify them in **
 | Relative Event System |
 | Customizable UI       |
 | Unix like behaviours (`.bash_history`) |
-
-## Table of Contents ##
-* Manual
-* Scripting API
-* Tutorial
