@@ -1,4 +1,4 @@
-## Installation ##
+# 2. Installation #
 
 Installation comes in several ways:
 

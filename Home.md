@@ -1,4 +1,4 @@
-# What is the ig-developer-console? #
+# 1. What is the ig-developer-console? #
 
 The ig-developer-console (In Game Developer Console) is a minimalistic and flexible tool enabling Unity developers the power of an in game console commonly found in games like:
 
