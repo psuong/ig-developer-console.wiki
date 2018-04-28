@@ -3,7 +3,7 @@
 To set up a scene properly to use the Developer Console, you can copy and paste the following from the 
 `Developer-Console.unity` scene.
 
-![copy-paste](../images/copy-paste.png)
+![copy-paste](https://github.com/psuong/ig-developer-console/blob/develop/images/copy-paste.png)
 
 The `Developer Console` gameObject is a UI which is responsible for:
 
