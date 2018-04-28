@@ -22,6 +22,55 @@ in C# work like function pointers found commonly in C/C++. You can read more abo
 The `GlobalEventHandler` contains a global event table which allows any `void` method with 0 to 4 arguments to 
 be subscribed.
 
-<!--TODO: Add an example of subscribing methods-->
+Once subscribed, another instance can invoke the subscribed method. Take the alarm system as an example.
 ```
+using GlobalEvents; // Use the GlobalEvents namespace
+using UnityEngine;
+using UnityEngine.AI;
+
+public class EnemyAI : MonoBehaviour {
+
+    private NavMeshAgent agent;
+
+    private void OnEnable() {
+        // Subscribe the event
+        GlobalEventHandler.SubscribeEvent("MoveToAlarm", MoveTo);
+    }
+
+    private void OnDisable() {
+        // Unsubscribe the event
+        GlobalEventHandler.UnsubscribeEvent("MoveToAlarm", MoveTo);
+    }
+
+    private void Start() {
+        agent = GetComponent<NavMeshAgent>();
+    }
+    
+    // Move the agent to a position and invoke this method.
+    private void MoveTo(Vector3 position) {
+        agent.SetDestination(position);
+    }
+}
+
+public class AlarmSystem: MonoBehaviour {
+
+    public Transform playerTransform;
+
+    private bool isActive;
+
+    private void Start() {
+        isActive = false;
+        playerTransform = GameObject.FindGameObjectWithTag("Player");
+    }
+
+    private void Update() {
+        // If the player is within 5 meters of the alarm
+        if (Vector3.Distance(playerTransform.position, transform.position) < 5f) {
+            if (!isActive) {
+                // Invoke the GlobalEventHandler and pass the position of the alarm as an argument
+                GlobalEventHandler.InvokeEvent("MoveToAlarm", transform.position);
+            }
+        }
+    }
+}
 ```
