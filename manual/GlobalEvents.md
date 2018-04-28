@@ -20,9 +20,13 @@ in C# work like function pointers found commonly in C/C++. You can read more abo
 [page](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/).
 
 The `GlobalEventHandler` contains a global event table which allows any `void` method with 0 to 4 arguments to 
-be subscribed.
+be subscribed. 
 
 Once subscribed, another instance can invoke the subscribed method. Take the alarm system as an example.
+
+**Note: All instances which subscribed to the GlobalEventHandler will get invoked. So, if you have a duplicated alarm system 
+then *every* alarm system will be activated with no guarenteed order. This is a limitation of a global event system.**
+
 ```
 using GlobalEvents; // Use the GlobalEvents namespace
 using UnityEngine;
