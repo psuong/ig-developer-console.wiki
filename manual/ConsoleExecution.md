@@ -23,10 +23,11 @@ no method exists, nothing will happen. Whereas, "healall" will just be passed [e
 any subscribed method with an event signature as "healall".
 
 ## Logging Console Ouputs ##
-To log an event to the console, for each method subscribed, simply invoke `ConsoleOutput.Log(string:message, Color:textColor)`.
+To log an event to the console, for each method subscribed, simply invoke `ConsoleOutput.Log(string:message, Color:textColor)`. 
+To access the static method, you must use the `Console.UI` namespace.
 
 ```
-using ConsoleUI;
+using ConsoleUI; // Use this namespace to log output messages
 using GlobalEvents;
 using UnityEngine;
 
@@ -44,6 +45,7 @@ public class Health : MonoBehaviour {
 
     private void Heal(float amount) {
         health += amount;
+        // Like Unity's Debug.Log, except this one will go into the ConsoleOutput UI
         ConsoleOutput.Log(string.Format("{0} healed {1} units!", this.name, amount), Color.green);
     }
 }

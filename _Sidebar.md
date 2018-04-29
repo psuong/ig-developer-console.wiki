@@ -4,3 +4,4 @@
 4. [Global Events](https://github.com/psuong/ig-developer-console/wiki/GlobalEvents)
 5. [Relative Events](https://github.com/psuong/ig-developer-console/wiki/RelativeEvents)
 6. [Console Structure/Input](https://github.com/psuong/ig-developer-console/wiki/Console)
+7. [Console Logging](https://github.com/psuong/ig-developer-console/wiki/ConsoleExecution)
