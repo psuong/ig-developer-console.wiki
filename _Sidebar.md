@@ -3,3 +3,4 @@
 3. [Getting Started](https://github.com/psuong/ig-developer-console/wiki/Getting-Started)
 4. [Global Events](https://github.com/psuong/ig-developer-console/wiki/GlobalEvents)
 5. [Relative Events](https://github.com/psuong/ig-developer-console/wiki/RelativeEvents)
+6. [Console Structure/Input](https://github.com/psuong/ig-developer-console/wiki/Console)
