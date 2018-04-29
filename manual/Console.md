@@ -40,7 +40,10 @@ which are reasonable for:
 * floats (any numeric value defined with a decimal point)
 * strings (any character)
 
-But, ***any*** pattern can be defined here.
+But, ***any*** pattern can be defined here. These patterns are then parsed into their respective types, e.g.
+float string to float value, int string to integer value, etc.
+
+![custom-regex](https://github.com/psuong/ig-developer-console/blob/develop/images/regexes.png)
 
 Note: All of the regex patterns are defined as regular strings. The regex patterns are passed into the
 `ArgParser` class which will initialize the strings are string literals for pattern matching.
@@ -62,3 +65,23 @@ Pause
 ```
 
 **Note: Case doesn't matter, it's entirely up to you as the developer/designer to figure what which case works best.**
+
+### Console Input ###
+The `Developer Console` has two nested child objects:
+
+* `Console Input`
+* `Console Output`
+
+The `Console Input` contains Unity Events, with the following methods registered:
+
+* `ConsoleCmdExecutor.TryExecuteCommand`
+  * Performs the parsing of the inputs in to their respective types and invokes the global/relative event
+  * Executing an event with one or more arguments invokes a Relative Event, while invoking an event with 
+  no arguments invokes a Global Event
+
+* `ConsoleInput.SetEmptyField`
+  * Makes the input field empty once enter has been preessed
+
+* `CommandHistory.AddConsoleCmd`
+  * Stores the unique console input into the history
+  * Allows pressing up to access the most recent recent input entered
