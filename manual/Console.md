@@ -46,7 +46,7 @@ float string to float value, int string to integer value, etc.
 ![custom-regex](https://github.com/psuong/ig-developer-console/blob/develop/images/regexes.png)
 
 Note: All of the regex patterns are defined as regular strings. The regex patterns are passed into the
-`ArgParser` class which will initialize the strings are string literals for pattern matching.
+`ArgParser` class which will initialize the strings as string literals for pattern matching.
 
 Character delimiters are used to pass arguments into the command line and currently the console only supports 
 invoking relative events with supplied arguments. Global events with arguments are currently not supported 
