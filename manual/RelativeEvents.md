@@ -97,8 +97,59 @@ public class Bob: MonoBehaviour {
 }
 ```
 
-## .NET 4+ Runtime (Beta) ##
-The .NET 4+ runtime is similar to the .NET 3.5 runtime with the exception that .NET 4.5 uses pure Delegates. 
-It acts the same way as the `GlobalEventHandler`.
- 
-See the scripting api (coming soon) for details on subscription.
+## .NET 4x Runtime (WIP) ##
+To avoid using `Reflection`, the `RelativeEventHandler`, is a table of objects with their respective events and delegates. 
+This is *only* supported in a .NET 4x environment found in **Unity 2018.1**. It is essentially the same as the .NET 3.5 
+environment with the following differences:
+
+* Subscribe methods as Delegate/Action<T1..T4>
+    * Alternatively, lambda expressions can be subscribed
+* Overloaded methods ***must*** be explicitly subscribed
+
+For a simple example of subscribing relative events, see below. 
+
+```
+using GlobalEvents;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class Alice : MonoBehaviour {
+
+    private AudioSource source;
+    private NavMeshAgent agent;
+
+    private void OnEnable() {
+        // Subscribe the object, the event name, and the method
+        RelativeEventHandler.SubscribeEvent(this, "Stop", StopAI)
+    }
+
+    private void Start() {
+        agent = GetComponent<NavMeshAgent>();
+        source = GetComponent<AudioSource>();
+
+        // Or we can replace the explicit method with a lambda expresssion
+        RelativeEventHandler.SubscribeEvent(this, "Stop", () => { 
+            source.mute = true;
+        };)
+    }
+
+    // We'll subscribe the method below.
+    private void StopAI() {
+        agent.isStopped = true;
+    }
+}
+
+// In another class
+public class AlertSystem : MonoBehaviour {
+    // Assuming we have the instance of Alice stored in a field
+    public Alice alice;
+
+    private void Start() {
+        // We can invoke the relative methods bound to Alice with an event Stop
+        RelativeEventHandler.InvokeEvent(alice, "Stop");
+    }
+}
+```
+
+See the scripting api (coming soon) for details on subscription. In the meantime, the branch `feature/relative-event-4.5` can be viewed 
+for specific details of the `RelativeEventHandler`.
